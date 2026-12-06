@@ -4,6 +4,12 @@
 
 SolRisk is a quantitative risk and position-sizing workbench for **Solana traders, LPs, and treasuries**. Instead of showing naive APYs or unadjusted prices, SolRisk computes **Cornish-Fisher VaR/CVaR**, **annualized EWMA volatility**, **exact Concentrated Liquidity (CLMM) Impermanent Loss curves**, and **liquidity-bounded position sizes** before an order is approved for paper/devnet execution.
 
+## Screenshots
+
+![SolRisk Tail-Risk, CLMM IL Simulator & Pre-Trade Guardrail](docs/screenshots/solrisk-dashboard.png)
+
+![SolRisk Solana Wallet Concentration & CoinGecko Valuation Audit](docs/screenshots/solrisk-wallet.png)
+
 ---
 
 ## How CoinGecko API is used
