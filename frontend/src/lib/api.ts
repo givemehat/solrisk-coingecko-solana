@@ -199,7 +199,7 @@ export async function fetchWalletRisk(
   const rpcUrl =
     network === "devnet"
       ? "https://api.devnet.solana.com"
-      : "https://api.mainnet-beta.solana.com";
+      : "https://solana-rpc.publicnode.com";
   const SOL_MINT = "So11111111111111111111111111111111111111112";
   const TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
 
@@ -226,6 +226,9 @@ export async function fetchWalletRisk(
     }),
   ]);
 
+  if (!balRes.ok || !tokRes.ok) {
+    throw new Error(`Solana RPC error (${balRes.status}/${tokRes.status})`);
+  }
   const balJson = await balRes.json();
   const tokJson = await tokRes.json();
   const solAmt = ((balJson?.result?.value as number) || 0) / 1e9;

@@ -7,7 +7,7 @@ from typing import Any
 
 import httpx
 
-DEFAULT_MAINNET_RPC = "https://api.mainnet-beta.solana.com"
+DEFAULT_MAINNET_RPC = "https://solana-rpc.publicnode.com"
 DEFAULT_DEVNET_RPC = "https://api.devnet.solana.com"
 TOKEN_PROGRAM_ID = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
 SOL_MINT = "So11111111111111111111111111111111111111112"
