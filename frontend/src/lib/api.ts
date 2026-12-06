@@ -226,11 +226,11 @@ export async function fetchWalletRisk(
     }),
   ]);
 
-  if (!balRes.ok || !tokRes.ok) {
-    throw new Error(`Solana RPC error (${balRes.status}/${tokRes.status})`);
+  if (!balRes.ok) {
+    throw new Error(`Solana RPC error (${balRes.status})`);
   }
   const balJson = await balRes.json();
-  const tokJson = await tokRes.json();
+  const tokJson = tokRes.ok ? await tokRes.json() : { result: { value: [] } };
   const solAmt = ((balJson?.result?.value as number) || 0) / 1e9;
   const rawAccounts = (tokJson?.result?.value || []) as Array<{
     account?: {
